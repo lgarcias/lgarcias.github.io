@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TALOS case study — Luis García Subirachs</title>
+  <meta name="description" content="TALOS: an agentic algorithmic trading research framework built on Specification-Driven Development, deterministic guardrails and human-in-the-loop governance.">
+  <meta name="author" content="Luis García Subirachs">
+  <meta name="theme-color" content="#0a1020">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TALOS — Agentic trading research framework (case study)">
+  <meta property="og:description" content="Specification-Driven Development, deterministic guardrails and human-in-the-loop governance, with 4,000+ automated tests.">
+  <meta property="og:url" content="https://lgarcias.github.io/talos.html">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://lgarcias.github.io/talos.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Luis García Subirachs — home"><span class="brand__mark">LG</span><span class="brand__name">Luis García Subirachs</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+      <nav id="nav" class="nav" aria-label="Primary">
+        <a href="index.html#profile">Profile</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#expertise">Expertise</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="talos-hero">
+      <div class="wrap">
+        <a class="back" href="index.html#projects">← Back to projects</a>
+        <p class="tag-row"><span class="pill pill--live">In active development</span><span class="pill">Independent project</span><span class="pill">Private repository</span></p>
+        <h1>TALOS</h1>
+        <p class="project__sub">Trading Analysis, Learning and Optimization System</p>
+        <p class="lead">An agentic algorithmic trading <em>research</em> framework built around Specification-Driven Development, deterministic governance and human-in-the-loop decision-making.</p>
+        <dl class="stats">
+          <div><dt>Automated Python tests</dt><dd>4,000+</dd></div>
+          <div><dt>AI agents, one human authority</dt><dd>2 + 1</dd></div>
+          <div><dt>Specs and decisions documented</dt><dd>ADRs</dd></div>
+          <div><dt>Strict type checking</dt><dd>mypy</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap talos-body">
+      <section>
+        <p class="label">The problem</p>
+        <h2>Keeping an AI research agent honest.</h2>
+        <p>Letting an AI agent explore trading strategies is easy. Making sure it does not overfit, peek at future data or act beyond its authority is the hard part. TALOS is an attempt to treat that as an engineering problem: the agent proposes and analyses, deterministic code enforces the rules, and a human keeps the decisions that matter.</p>
+      </section>
+
+      <section>
+        <p class="label">Research model</p>
+        <h2>Hypotheses, implementations and evidence.</h2>
+        <p>Three ideas structure the whole framework: a <b>strategy</b> is a hypothesis, a <b>version</b> is an implementation of it, and a <b>run</b> is a piece of evidence. Versions are judged on accumulated evidence, not on a single run, and evidence is tracked per configuration.</p>
+        <p class="chain" aria-label="Research flow"><span>Strategy</span><i>→</i><span>Version</span><i>→</i><span>Runs</span><i>→</i><span>Evidence set</span><i>→</i><span>Evaluation</span><i>→</i><span>Iteration</span></p>
+        <p>A candidate is the best known version, suitable for paper-trading evaluation. Research is periodically summarised in Strategy Reviews (by default one every 50 runs).</p>
+      </section>
+
+      <section>
+        <p class="label">Architecture</p>
+        <h2>Agents propose, guardrails enforce, the human decides.</h2>
+        <figure class="flow" aria-label="TALOS architecture overview">
+          <p class="flow__bar flow__bar--human"><b>Human authority</b> The Trader approves research, paper trading, production and capital allocation.</p>
+          <ol class="flow__steps">
+            <li><b>Research AI Agent</b><span>PydanticAI · hypotheses, versions, analysis</span></li>
+            <li><b>Specs &amp; artifacts</b><span>YAML / Markdown validated against schemas</span></li>
+            <li><b>Backtesting</b><span>Freqtrade · backtest and walk-forward</span></li>
+            <li><b>Evidence &amp; evaluation</b><span>Accumulated per configuration</span></li>
+          </ol>
+          <p class="flow__bar flow__bar--guard"><b>Deterministic guardrails</b> Policy rules · closed tool allowlists · lookahead-bias gates · selection/evaluation isolation</p>
+        </figure>
+        <div class="cards cards--3">
+          <div><h3>Trader (human)</h3><p>The only human actor, and not an AI agent. Approves moving a strategy from proposed to research, retires strategies, and owns paper-trading, production and capital-allocation decisions.</p></div>
+          <div><h3>Research AI Agent</h3><p>Researches strategies, designs experiments, creates versions, analyses evidence, writes reports and recommends actions. It may propose new strategies, but cannot start research on them.</p></div>
+          <div><h3>Platform AI Agent</h3><p>Maintains environment knowledge, runs platform operations, acquires datasets and executes backtests and optimisations.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <p class="label">Key engineering decisions</p>
+        <h2>Design choices that make the agent trustworthy.</h2>
+        <ul>
+          <li><b>Artifact-centric.</b> Research knowledge accumulates as structured artifacts validated against schemas, not as ad-hoc notes.</li>
+          <li><b>Deterministic policy guardrails.</b> Rules live in a policy file and are enforced by code, so they do not depend on the model behaving.</li>
+          <li><b>Closed tool allowlists.</b> The agent can only call the tools it has explicitly been given.</li>
+          <li><b>Lookahead-bias integrity gates.</b> Results are checked so they cannot use information from the future.</li>
+          <li><b>Selection/evaluation isolation.</b> Data used to choose a strategy is kept apart from data used to evaluate it, to prevent overfitting.</li>
+          <li><b>Resilient state-machine worker loop</b> to run the research cycle, with a Streamlit operational dashboard and a Typer CLI.</li>
+          <li><b>Single Docker container</b> deployment, so any Linux host with Docker can run it.</li>
+        </ul>
+      </section>
+
+      <section>
+        <p class="label">Quality &amp; documentation</p>
+        <h2>Engineering discipline around the AI.</h2>
+        <div class="cards cards--3">
+          <div><h3>4,000+ tests</h3><p>Automated Python tests with pytest, plus mutation testing to check the tests actually catch regressions.</p></div>
+          <div><h3>Strict typing</h3><p>mypy in strict mode, with Ruff for linting.</p></div>
+          <div><h3>Living documentation</h3><p>Specifications in OpenSpec and architectural decisions recorded as ADRs, kept alongside the code.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <p class="label">Technologies</p>
+        <p class="tags"><span>Python</span><span>PydanticAI</span><span>Freqtrade</span><span>OpenSpec</span><span>Streamlit</span><span>Typer</span><span>Docker</span><span>pytest</span><span>mypy</span><span>Ruff</span><span>GitHub Actions</span></p>
+      </section>
+
+      <section>
+        <p class="label">Status &amp; access</p>
+        <p>TALOS is in active development. The repository is private; I am happy to walk through the architecture, specifications and test suite on request.</p>
+        <p class="disclaimer">TALOS is a research and engineering project. It is not a commercial product and makes no claim of trading profitability.</p>
+        <div class="actions"><a class="btn btn--primary" href="index.html#contact">Ask for a walkthrough</a><a class="btn" href="index.html#projects">All projects</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© <span id="year">2026</span> Luis García Subirachs</p><p><a href="#top">Back to top ↑</a></p></div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

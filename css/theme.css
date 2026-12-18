@@ -1,0 +1,35 @@
+/* Theme "Blueprint": deep navy, electric cyan, schematic grid. */
+:root {
+  --bg: #0a1020; --bg-alt: #0d1528; --fg: #e8ecf4; --muted: #93a0b8; --line: #1f2c47;
+  --accent: #3dd6f5; --accent-ink: #04121a;
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --h-weight: 700; --h-track: -0.03em; --radius: 0;
+}
+.hero {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: -1px -1px;
+}
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, transparent 0, var(--bg) 85%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero__name { text-transform: none; }
+.stats div { background: color-mix(in srgb, var(--bg) 85%, transparent); }
+.label::before { content: "▸ "; }
+/* Vertical rail timeline with nodes */
+.timeline { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.job { border-top: 0; }
+.job::before { content: ""; position: absolute; left: calc(-1.5rem - 5px); top: 2.1rem; width: 9px; height: 9px; background: var(--bg); border: 2px solid var(--accent); }
+.job--major::before { background: var(--accent); width: 13px; height: 13px; left: calc(-1.5rem - 7px); top: 2.6rem; }
+.job--compact::before { border-color: var(--muted); }
+.project, .stages li { background: var(--bg-alt); }
+.section--alt .project { background: var(--bg); }
+.project--flagship { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.skills section { border-top-color: var(--accent); }
+@media (min-width: 48em) {
+  .timeline { padding-left: 2.5rem; }
+  .job::before { left: calc(-2.5rem - 5px); }
+  .job--major::before { left: calc(-2.5rem - 7px); }
+}
